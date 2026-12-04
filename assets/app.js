@@ -19,11 +19,11 @@
     document.body.classList.add("is-demo");
     const bar = document.createElement("div");
     bar.className = "demo-bar";
-    bar.textContent = "Förhandsversion – bilder, Google-betyg och omdömen är exempel. Onlinebokningen är en demo och skickar inga bokningar ännu: ring 08-750 78 40 för att boka.";
+    bar.textContent = "Förhandsversion: bilder, Google-betyg och omdömen är exempel. Onlinebokningen är en demo och skickar inga bokningar ännu: ring 08-750 78 40 för att boka.";
     document.body.prepend(bar);
     $$("[data-g-count]").forEach((e) => e.insertAdjacentHTML("afterend", ' <span class="demo-tag">exempel</span>'));
     const rvHead = $(".reviews__head");
-    if (rvHead) rvHead.insertAdjacentHTML("afterend", '<p class="demo-note">Exempelomdömen – ersätts med salongens riktiga Google-omdömen.</p>');
+    if (rvHead) rvHead.insertAdjacentHTML("afterend", '<p class="demo-note">Exempelomdömen, ersätts med salongens riktiga Google-omdömen.</p>');
     const submit = $("[data-submit]");
     if (submit) submit.insertAdjacentHTML("beforebegin", '<p class="demo-note demo-note--light">Demo: förfrågan sparas bara i din webbläsare och når inte frisören ännu. Ring 08-750 78 40 för att boka på riktigt.</p>');
   }
@@ -268,7 +268,7 @@
     if (!any) {
       const p = document.createElement("p");
       p.className = "slots__msg slots__msg--full";
-      p.textContent = "Inga lediga tider för den här behandlingen denna dag – prova en annan dag.";
+      p.textContent = "Inga lediga tider för den här behandlingen denna dag. Prova en annan dag.";
       slotsEl.appendChild(p);
     }
   }
@@ -286,7 +286,7 @@
     $("[data-sum-duration]").textContent = "ca " + durLabel(state.service.minutes);
     $("[data-sum-price]").textContent = priceLabel(state.service);
     $("[data-sum-day]").textContent = state.date ? dayLabel(state.date) : "Välj en dag";
-    $("[data-sum-time]").textContent = state.time ? state.time.replace(":", ".") + " – " + endTime(state.time) : "Välj en tid";
+    $("[data-sum-time]").textContent = state.time ? state.time.replace(":", ".") + "-" + endTime(state.time) : "Välj en tid";
     bookEl.classList.toggle("is-ready", !!state.time);
   }
 
@@ -321,7 +321,7 @@
 
   // quick booking bar in hero
   const qbS = $("[data-qb-service]"), qbD = $("[data-qb-day]");
-  S.services.forEach((s) => qbS.add(new Option(`${s.name} – ${priceLabel(s)}`, s.id)));
+  S.services.forEach((s) => qbS.add(new Option(`${s.name}, ${priceLabel(s)}`, s.id)));
   days.filter((d) => !d.closed).slice(0, 14).forEach((d, i) => qbD.add(new Option((i === 0 && d.iso === iso(new Date()) ? "Idag, " : "") + dayLabel(d.iso), d.iso)));
   $("[data-quickbook]").addEventListener("submit", (e) => {
     e.preventDefault();
